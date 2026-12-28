@@ -128,3 +128,48 @@ def ryan_tampilkan_total_harian(nama_file):
     print("\n============================================")
     print("TOTAL PENDAPATAN HARIAN: Rp" + str(total_pendapatan))
     print("============================================")
+
+# PROGRAM UTAMA
+NIM_KETUA = 266250103
+nama_file_laporan = "laporan_warkop_walikota.txt"
+kode_menu = [1, 2, 3, 4]
+nama_menu = ["Kopi Susu Gula Aren", "Es Teh Tarik", "Pisang Epe Cokelat Keju", "Jalangkote (isi 3)"]
+kategori_menu = ["Minuman Dingin", "Minuman Dingin", "Makanan", "Makanan"]
+harga_menu = [15000, 12000, 18000, 10000]
+stok_menu = [10, 8, 5, 12]
+
+status_kasir = "BUKA"
+while status_kasir == "BUKA":
+    print("\n########## WARKOP WALIKOTA - KASIR ##########")
+    pilihan = input("Ketik 'PESAN' untuk transaksi baru atau 'TUTUP KASIR' untuk mengakhiri shift: ").upper()
+    if pilihan == "TUTUP KASIR":
+        status_kasir = "TUTUP"
+        ryan_tampilkan_total_harian(nama_file_laporan)
+    elif pilihan == "PESAN":
+        nama_pelanggan = input("Masukkan nama pelanggan: ")
+        hasil_pesanan = raihan_proses_pesanan(kode_menu, nama_menu, kategori_menu, harga_menu, stok_menu)
+        pesanan_nama = hasil_pesanan[1]
+        if len(pesanan_nama) == 0:
+            print("Tidak ada pesanan yang dibuat.")
+        else:
+            pesanan_kategori = hasil_pesanan[2]
+            pesanan_harga = hasil_pesanan[3]
+            pesanan_jumlah = hasil_pesanan[4]
+            hasil_hitung = nabila_hitung_diskon_biaya(pesanan_nama, pesanan_kategori, pesanan_harga, pesanan_jumlah)
+            subtotal = hasil_hitung[0]
+            diskon = hasil_hitung[1]
+            biaya_bungkus = hasil_hitung[2]
+            kode_voucher = input("Masukkan kode voucher (kosongkan jika tidak ada): ")
+            voucher_potongan = 0
+            if len(kode_voucher) > 0:
+                if rashif_cek_voucher(kode_voucher, NIM_KETUA):
+                    voucher_potongan = 5000
+                    print("Voucher valid! Potongan Rp5.000 diterapkan.")
+                else:
+                    print("Voucher tidak valid.")
+            total_bayar = int(subtotal - diskon - voucher_potongan + biaya_bungkus)
+            ryan_laporan_harian(nama_pelanggan, pesanan_nama, pesanan_harga, pesanan_jumlah, subtotal, diskon, voucher_potongan, biaya_bungkus, total_bayar, nama_file_laporan)
+    else:
+        print("Pilihan tidak dikenali. Ketik PESAN atau TUTUP KASIR.")
+
+print("\nTerima kasih, shift kasir telah ditutup.")
