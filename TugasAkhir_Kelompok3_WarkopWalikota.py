@@ -85,3 +85,46 @@ def rashif_cek_voucher(kode_voucher, nim_ketua):
             if hasil_kali == nim_ketua % 100:
                 valid = True
     return valid
+
+# ANGGOTA 4 - RYAN | Fungsi: Struk & File I/O Laporan
+def ryan_laporan_harian(nama_pelanggan, pesanan_nama, pesanan_harga, pesanan_jumlah, subtotal, diskon, voucher_potongan, biaya_bungkus, total_bayar, nama_file):
+    print("\n========== STRUK PEMBAYARAN ==========")
+    print("Pelanggan : " + nama_pelanggan)
+    file_laporan = open(nama_file, "a")
+    file_laporan.write("Pelanggan: " + nama_pelanggan + "\n")
+    i = 0
+    while i < len(pesanan_nama):
+        baris_item = pesanan_nama[i] + " x" + str(pesanan_jumlah[i]) + " = Rp" + str(pesanan_harga[i] * pesanan_jumlah[i])
+        print(baris_item)
+        file_laporan.write("  " + baris_item + "\n")
+        i = i + 1
+    print("---------------------------------------")
+    print("Subtotal        : Rp" + str(subtotal))
+    print("Diskon          : Rp" + str(diskon))
+    print("Potongan Voucher: Rp" + str(voucher_potongan))
+    print("Biaya Bungkus   : Rp" + str(biaya_bungkus))
+    print("TOTAL BAYAR     : Rp" + str(total_bayar))
+    print("========================================")
+    file_laporan.write("Subtotal: Rp" + str(subtotal) + "\n")
+    file_laporan.write("Diskon: Rp" + str(diskon) + "\n")
+    file_laporan.write("Potongan Voucher: Rp" + str(voucher_potongan) + "\n")
+    file_laporan.write("Biaya Bungkus: Rp" + str(biaya_bungkus) + "\n")
+    file_laporan.write("TOTAL: " + str(total_bayar) + "\n")
+    file_laporan.write("=====TRANSAKSI SELESAI=====\n")
+    file_laporan.close()
+
+def ryan_tampilkan_total_harian(nama_file):
+    file_pastikan_ada = open(nama_file, "a")
+    file_pastikan_ada.close()
+    total_pendapatan = 0
+    file_baca = open(nama_file, "r")
+    baris = file_baca.readline()
+    while baris != "":
+        baris_bersih = baris.strip()
+        if baris_bersih[0:6] == "TOTAL:":
+            total_pendapatan = total_pendapatan + int(baris_bersih[7:])
+        baris = file_baca.readline()
+    file_baca.close()
+    print("\n============================================")
+    print("TOTAL PENDAPATAN HARIAN: Rp" + str(total_pendapatan))
+    print("============================================")
