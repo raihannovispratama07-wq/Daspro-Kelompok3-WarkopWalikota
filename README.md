@@ -26,6 +26,3 @@ python3 TugasAkhir_Kelompok3_WarkopWalikota.py
 3. Masukkan kode voucher jika ada (kosongkan jika tidak ada).
 4. Struk tercetak di terminal dan tersimpan ke `laporan_warkop_walikota.txt`.
 5. Ulangi untuk pelanggan berikutnya, atau ketik `TUTUP KASIR` untuk mengakhiri shift dan menampilkan Total Pendapatan Harian.
-
-## Batasan Teknis
-Tidak ada `import`, tidak ada dictionary/set/list comprehension/lambda/try-except/class. Hanya variabel, tipe data primitif, list paralel, string slicing/method dasar, if-elif-else, while/for, fungsi (`def`), dan `open()`.
