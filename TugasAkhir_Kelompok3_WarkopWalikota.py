@@ -55,3 +55,21 @@ def raihan_proses_pesanan(kode_menu, nama_menu, kategori_menu, harga_menu, stok_
                 print(nama_menu[index_menu] + " x" + str(jumlah_angka) + " ditambahkan ke pesanan.")
         lanjut_pesan = input("Tambah menu lain? (y/n): ")
     return pesanan_kode, pesanan_nama, pesanan_kategori, pesanan_harga, pesanan_jumlah
+
+# ANGGOTA 2 - NABILA | Fungsi: Diskon & Biaya Varian (diskon 12% jika >=2 jenis menu, biaya bungkus Rp1.500/porsi Makanan)
+def nabila_hitung_diskon_biaya(pesanan_nama, pesanan_kategori, pesanan_harga, pesanan_jumlah):
+    subtotal = 0
+    i = 0
+    while i < len(pesanan_nama):
+        subtotal = subtotal + (pesanan_harga[i] * pesanan_jumlah[i])
+        i = i + 1
+    diskon = 0
+    if len(pesanan_nama) >= 2:
+        diskon = subtotal * 0.12
+    biaya_bungkus = 0
+    i = 0
+    while i < len(pesanan_kategori):
+        if pesanan_kategori[i] == "Makanan":
+            biaya_bungkus = biaya_bungkus + (1500 * pesanan_jumlah[i])
+        i = i + 1
+    return subtotal, diskon, biaya_bungkus
