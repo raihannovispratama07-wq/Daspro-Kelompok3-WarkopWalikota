@@ -73,3 +73,15 @@ def nabila_hitung_diskon_biaya(pesanan_nama, pesanan_kategori, pesanan_harga, pe
             biaya_bungkus = biaya_bungkus + (1500 * pesanan_jumlah[i])
         i = i + 1
     return subtotal, diskon, biaya_bungkus
+
+# ANGGOTA 3 - RASHIF | Fungsi: Validasi Voucher (8 char, 'WKP' di indeks 2..4, 2 angka akhir dikali = 2 digit akhir NIM ketua)
+def rashif_cek_voucher(kode_voucher, nim_ketua):
+    valid = False
+    if len(kode_voucher) == 8:
+        bagian_tengah = kode_voucher[2:5]
+        dua_char_akhir = kode_voucher[6:8]
+        if bagian_tengah == "WKP" and dua_char_akhir.isdigit():
+            hasil_kali = int(dua_char_akhir[0]) * int(dua_char_akhir[1])
+            if hasil_kali == nim_ketua % 100:
+                valid = True
+    return valid
